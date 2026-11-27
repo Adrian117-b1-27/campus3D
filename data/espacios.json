@@ -1,0 +1,56 @@
+{
+  "espacios": [
+    {
+      "id": "jg",
+      "nombre": "Bloque JG",
+      "tipo": "Edificio",
+      "ubicacion": "Campus principal, Universidad de Pamplona",
+      "servicios": [
+        "Aulas de clase, y administración de Ciencias básicas."
+      ],
+      "telefono": "Por definir",
+      "correo": "Por definir",
+      "horario": "5:30 am -10:30pm",
+      "modelo": "jg.glb",
+      "activo": true,
+      "actualizado": "2026-11-26",
+      "vistas": [
+        {
+          "id": "exterior",
+          "nombre": "Vista exterior",
+          "tipo": "orbita"
+        },
+        {
+          "id": "acceso",
+          "nombre": "Acceso principal",
+          "tipo": "interior",
+          "posicion": [
+            0,
+            1.6,
+            4.3
+          ],
+          "mirarA": [
+            0,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "hall",
+          "nombre": "Pasillo interior",
+          "tipo": "interior",
+          "posicion": [
+            0,
+            1.6,
+            -0.5
+          ],
+          "mirarA": [
+            0,
+            1.6,
+            -4.5
+          ]
+        }
+      ]
+    }
+  ]
+}

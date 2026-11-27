@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visor 3D - Campus Principal</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Guía 3D · Campus Principal</h1>
+    <span id="badge-estado" class="badge">Cargando...</span>
+  </header>
+
+  <!-- Vista de error / espacio no encontrado / sin hash (RF5) -->
+  <main id="estado-mensaje" class="estado-card oculto">
+    <h2 id="mensaje-titulo">Espacio no disponible</h2>
+    <p id="mensaje-detalle"></p>
+    <div id="lista-espacios" class="lista-espacios"></div>
+  </main>
+
+  <!-- Vista principal del visor + ficha (RF1, RF2, RF3) -->
+  <main id="visor-layout" class="layout oculto">
+    <section class="visor-panel">
+      <div id="canvas-container" class="canvas-container">
+        <div id="aviso-modelo" class="aviso-modelo oculto"></div>
+        <button id="btn-reset" class="btn-reset" type="button">
+          Restablecer vista
+        </button>
+      </div>
+
+      <div id="barra-vistas" class="barra-vistas"></div>
+
+      <p id="ayuda-controles" class="ayuda-controles">
+        Arrastra para girar · Pellizca o usa la rueda para acercar
+      </p>
+    </section>
+
+    <aside class="info-panel">
+      <span id="info-tipo" class="tipo-tag"></span>
+      <h2 id="info-nombre"></h2>
+
+      <div class="dato">
+        <strong>Ubicación</strong>
+        <p id="info-ubicacion"></p>
+      </div>
+
+      <div class="dato">
+        <strong>Servicios</strong>
+        <ul id="info-servicios"></ul>
+      </div>
+
+      <div class="dato">
+        <strong>Contacto</strong>
+        <p id="info-telefono"></p>
+        <p id="info-correo"></p>
+      </div>
+
+      <div class="dato">
+        <strong>Horario de atención</strong>
+        <p id="info-horario"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

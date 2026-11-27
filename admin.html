@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración - Campus 3D</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Panel de Administración · Campus 3D</h1>
+    <div id="topbar-acciones" class="topbar-acciones oculto">
+      <a href="visor.html#jg" target="_blank" class="btn btn-sec">Abrir visor</a>
+      <button id="btn-publicar" class="btn btn-pub" type="button">Publicar cambios (JSON)</button>
+      <button id="btn-salir" class="btn btn-sec" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main id="vista-login" class="login-card">
+    <h2>Iniciar sesión</h2>
+    <p class="subtexto">Acceso restringido para gestionar los espacios del campus.</p>
+    <form id="form-login">
+      <label>
+        Usuario
+        <input type="text" id="login-user" required autocomplete="username" />
+      </label>
+      <label>
+        Contraseña
+        <input type="password" id="login-pass" required autocomplete="current-password" />
+      </label>
+      <p id="login-error" class="msg-error oculto"></p>
+      <button type="submit" class="btn btn-pri full">Entrar</button>
+    </form>
+  </main>
+
+  <main id="vista-panel" class="panel-layout oculto">
+    <div id="alerta-panel" class="alerta oculto"></div>
+
+    <div class="grid-panel">
+      <div class="columna-izq">
+        <section class="card" style="margin-bottom: 1rem;">
+          <div class="card-header">
+            <h2>Espacios registrados</h2>
+            <button id="btn-nuevo" class="btn btn-pri" type="button">+ Nuevo espacio</button>
+          </div>
+          <div id="lista-admin" class="lista-admin"></div>
+        </section>
+
+        <!-- Subida de modelos .glb a la BD externa -->
+        <section class="card">
+          <h2>Modelos 3D (.glb)</h2>
+          <p class="subtexto" style="margin-bottom: 0.75rem;">
+            Sube aquí los archivos .glb (ej. <code>jg.glb</code>). Se guardan en la base de datos.
+          </p>
+          <form id="form-modelo">
+            <label>
+              Seleccionar archivo .glb (máx. 25 MB; ideal &lt; 5 MB para celular)
+              <input type="file" id="input-glb" accept=".glb" required />
+            </label>
+            <button type="submit" class="btn btn-pri full" id="btn-subir-glb">Subir modelo .glb</button>
+          </form>
+          <div id="lista-modelos" style="margin-top: 1rem;"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2 id="form-titulo">Editar espacio</h2>
+        <form id="form-espacio">
+          <div class="fila-2">
+            <label>
+              ID corto (sin espacios, ej: jg)
+              <input type="text" id="f-id" required pattern="[a-zA-Z0-9_-]+" />
+            </label>
+            <label>
+              Tipo
+              <select id="f-tipo">
+                <option value="Edificio">Edificio</option>
+                <option value="Laboratorio">Laboratorio</option>
+                <option value="Auditorio">Auditorio</option>
+                <option value="Dependencia administrativa">Dependencia administrativa</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Nombre del espacio
+            <input type="text" id="f-nombre" required />
+          </label>
+
+          <label>
+            Ubicación dentro del campus
+            <input type="text" id="f-ubicacion" required />
+          </label>
+
+          <label>
+            Servicios (uno por línea)
+            <textarea id="f-servicios" rows="3"></textarea>
+          </label>
+
+          <div class="fila-2">
+            <label>
+              Teléfono
+              <input type="text" id="f-telefono" />
+            </label>
+            <label>
+              Correo
+              <input type="text" id="f-correo" />
+            </label>
+          </div>
+
+          <div class="fila-2">
+            <label>
+              Horario de atención
+              <input type="text" id="f-horario" />
+            </label>
+            <label>
+              Archivo 3D (.glb)
+              <input type="text" id="f-modelo" required placeholder="jg.glb" />
+            </label>
+          </div>
+
+          <label>
+            Puntos de recorrido 3D (JSON de vistas)
+            <textarea id="f-vistas" rows="5" class="mono"></textarea>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="f-activo" checked />
+            Espacio activo y visible en el visor
+          </label>
+
+          <div class="acciones-form">
+            <button type="submit" class="btn btn-pri">Guardar en base de datos</button>
+            <button type="button" id="btn-cancelar" class="btn btn-sec">Limpiar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-qr" class="modal oculto">
+    <div class="modal-card">
+      <h3 id="qr-titulo">Código QR</h3>
+      <label class="qr-base-label">
+        URL base del aplicativo:
+        <input type="text" id="qr-base-url" />
+      </label>
+      <p id="qr-url-final" class="qr-url"></p>
+      <div id="qr-contenedor" class="qr-box"></div>
+      <div class="acciones-form">
+        <button id="btn-copiar-url" class="btn btn-sec" type="button">Copiar enlace</button>
+        <button id="btn-descargar-qr" class="btn btn-pri" type="button">Descargar PNG</button>
+        <button id="btn-cerrar-qr" class="btn btn-sec" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

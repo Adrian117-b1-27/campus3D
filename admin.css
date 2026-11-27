@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.topbar {
+  background: #8b1e24;
+  color: #fff;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar h1 {
+  font-size: 1.05rem;
+}
+
+.topbar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn {
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-pri {
+  background: #8b1e24;
+  color: #fff;
+}
+
+.btn-pub {
+  background: #16a34a;
+  color: #fff;
+}
+
+.btn-sec {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.full {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.login-card {
+  max-width: 400px;
+  margin: 3.5rem auto;
+  background: #fff;
+  padding: 1.75rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.subtexto {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin: 0.4rem 0 1.2rem;
+}
+
+label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.85rem;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+textarea.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+.panel-layout {
+  max-width: 1240px;
+  margin: 1.25rem auto;
+  padding: 0 1rem 2rem;
+}
+
+.grid-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.fila-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.check-row input {
+  width: auto;
+  margin: 0;
+}
+
+.acciones-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.item-espacio {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.estado-pill {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.estado-pill.on {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.estado-pill.off {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.item-meta {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 0.65rem;
+}
+
+.alerta {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.alerta.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.msg-error {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-card {
+  background: #fff;
+  max-width: 420px;
+  width: 100%;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.qr-base-label {
+  text-align: left;
+  margin-top: 0.8rem;
+}
+
+.qr-url {
+  font-size: 0.82rem;
+  word-break: break-all;
+  color: #0f172a;
+  background: #f1f5f9;
+  padding: 0.5rem;
+  border-radius: 6px;
+  margin: 0.6rem 0;
+}
+
+.qr-box {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  background: #fff;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 860px) {
+  .grid-panel,
+  .fila-2 {
+    grid-template-columns: 1fr;
+  }
+}
